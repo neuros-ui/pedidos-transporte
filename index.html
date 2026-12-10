@@ -65,6 +65,7 @@
           <option value="ospecor">OSPECOR · Anexo 3 Solicitud de transporte</option>
           <option value="sipssa">OSCEP / SIPSSA · Prescripción médica transporte 2027</option>
           <option value="osplad">OSPLAD · Formulario 16 Anexo de transporte 2027</option>
+          <option value="ospic">OSPIC · Anexo 8.6 Planilla de solicitud de transporte</option>
           <option value="osplyfc">OSPLYFC · Pedido médico de transporte</option>
           <option value="ossurrbac">OSSURRBAC · Modelo de pedido médico</option>
           <option value="ospjtap">OSPJTAP · Prescripción médica 2027</option>
@@ -133,7 +134,7 @@
       <div class="full"><label>Hermanos <span style="font-weight:400">(uno por renglón: Nombre - edad - actividad - turno)</span></label>
         <textarea id="hermanos" placeholder="Juan Pérez - 12 - Escuela Belgrano - tarde&#10;Ana Pérez - 8 - Escuela Belgrano - mañana"></textarea></div>
     </div>
-    <p class="hint">Estos datos los pide sólo un grupo de obras sociales (OSPE, OSGUIN, OSPICAL, OSPAV y OSPLAD). Vienen de la última sección del formulario.</p>
+    <p class="hint">Estos datos los pide sólo un grupo de obras sociales (OSPE, OSGUIN, OSPICAL, OSPAV, OSPLAD y OSPIC). Vienen de la última sección del formulario.</p>
   </div>
 
   <div class="card">
@@ -164,7 +165,7 @@ const PLANTILLA_POR_OS = {
   "OSUTHGRA":"osuthgra",
   // Nota en hoja membretada de NEUROS (no tienen formulario propio)
   "OSMTT (SERVIRED)":"nota","OSPECON":"nota","OSPEVIC":"nota","SANIDAD":"nota",
-  "OSME (UNIMED)":"nota","OSPIC":"nota","IOSFA":"nota",
+  "OSME (UNIMED)":"nota","IOSFA":"nota",
   "OSDE":"nota","OSPRERA":"nota","OSPATRONES":"nota","OSTPCPHYARA (PASTELEROS)":"nota",
   "OSECAC":"nota",
   // Sin formulario 2027 todavía: van con la nota genérica (13/11)
@@ -172,7 +173,7 @@ const PLANTILLA_POR_OS = {
   // Formularios propios con campos posicionados
   "OSPE":"ospe","OSGUIN (SERVIRED)":"osguin","OSGUIN":"osguin","OSPAV":"ospav","OSPICAL":"ospical","MEDIFE":"medife","PREVENCION SALUD":"prevencion","OSSOELSAC":"ossoelsac","OSSSB":"osssb","OSBLYCA (SERVIRED)":"osblyca","OSBLYCA":"osblyca","OMINT":"omint",
   "OSPECOR":"ospecor","OSCEP (SIPSSA)":"sipssa","SIPSSA":"sipssa","OSCEP":"sipssa",
-  "CAJA DE SANTA CRUZ":"caja","CAJA DE SANTA CRUZ (GEA 310)":"caja","OSPLAD":"osplad","OSPLYFC":"osplyfc","OSSURRBAC":"ossurrbac","OSPJTAP":"ospjtap"
+  "CAJA DE SANTA CRUZ":"caja","CAJA DE SANTA CRUZ (GEA 310)":"caja","OSPLAD":"osplad","OSPIC":"ospic","OSPLYFC":"osplyfc","OSSURRBAC":"ossurrbac","OSPJTAP":"ospjtap"
 };
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
@@ -216,7 +217,7 @@ function elegirPlantilla(){
   else if (os){ $("tpl").value = "nota"; $("tplMsg").innerHTML = `<span class="pill warn">${os} no tiene formulario propio cargado: va con la nota genérica. Si la obra social tiene su formulario, elegilo a mano.</span>`; }
   else { $("tpl").value = ""; $("tplMsg").innerHTML = `<span class="pill warn">Falta la obra social: elegí la plantilla a mano.</span>`; }
 }
-const CON_LABORALES = ["ospe","osguin","ospical","ospav","osplad"];
+const CON_LABORALES = ["ospe","osguin","ospical","ospav","osplad","ospic"];
 function verCardLab(){ $("cardLab").style.display = CON_LABORALES.includes($("tpl").value) ? "" : "none"; }
 elegirPlantilla(); verCardLab(); verPeriodoEsc();
 $("dest").addEventListener("change", verPeriodoEsc);
@@ -414,6 +415,20 @@ const PLANTILLAS = {
     {v:"dsm",x:198,top:522,w:336,tops:[522,540.7],xs:[198,173],ws:[336,360],s:9},
     {v:"defic",x:184,top:560.9,w:350,tops:[560.9,579.6],xs:[184,173],ws:[350,360],s:9},
     {v:"just",x:136,top:611.3,w:398,tops:[611.3,629.3,646.6,664.6,682.6],ws:[398,398,398,398,398],s:9}
+  ]},
+  // Anexo 8.6 · Planilla de solicitud de transporte (sin fecha, destino ni período impresos)
+  ospic: { archivo:"plantilla_ospic.pdf", H:842.04, dy:2, campos:[
+    {v:"paciente",x:289,top:166.4,w:215,s:9,dy:-1},
+    {v:"dni",x:101,top:183.7,w:160,s:9,dy:-1},
+    {v:"madre",x:121,top:262.8,w:134,s:8},{v:"madreAct",x:259,top:262.8,w:126,s:8},{v:"madreTurno",x:388,top:262.8,w:114,s:8},
+    {v:"padre",x:121,top:280.6,w:134,s:8},{v:"padreAct",x:259,top:280.6,w:126,s:8},{v:"padreTurno",x:388,top:280.6,w:114,s:8},
+    {v:"h1",x:65,top:365.4,w:104,s:8},{v:"hE1",x:173,top:365.4,w:48,s:8},{v:"hA1",x:225,top:365.4,w:159,s:8},{v:"hT1",x:388,top:365.4,w:114,s:8},
+    {v:"h2",x:65,top:383.1,w:104,s:8},{v:"hE2",x:173,top:383.1,w:48,s:8},{v:"hA2",x:225,top:383.1,w:159,s:8},{v:"hT2",x:388,top:383.1,w:114,s:8},
+    {v:"h3",x:65,top:401,w:104,s:8},{v:"hE3",x:173,top:401,w:48,s:8},{v:"hA3",x:225,top:401,w:159,s:8},{v:"hT3",x:388,top:401,w:114,s:8},
+    {v:"dx",x:68,top:437,w:432,tops:[437,457],ws:[432,432],s:9},
+    {v:"dsm",x:68,top:500,w:432,tops:[500,519],ws:[432,432],s:9},
+    {v:"defic",x:68,top:559,w:432,tops:[559,578],ws:[432,432],s:9},
+    {v:"just",x:68,top:622,w:432,tops:[622,641,660,679,698],ws:[432,432,432,432,432],s:9}
   ]},
   // Pedido médico de transporte · Planillas Discapacidad 2027
   osplyfc: { archivo:"plantilla_osplyfc.pdf", H:842.88, dy:1, campos:[
