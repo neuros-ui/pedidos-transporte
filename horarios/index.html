@@ -192,15 +192,21 @@ function b64ToBytes(b64){
 
 async function desencriptar(password){
   const enc = new TextEncoder();
-  const salt = b64ToBytes(PACIENTES_ENC.salt);
-  const iv = b64ToBytes(PACIENTES_ENC.iv);
-  const data = b64ToBytes(PACIENTES_ENC.data);
+  // Siempre pide la versión más nueva de los datos (evita que el navegador use una copia vieja)
+  let E = PACIENTES_ENC;
+  try{
+    const txt = await fetch('pacientes_enc.js?v=' + Date.now(), {cache:'no-store'}).then(r => r.text());
+    E = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+  } catch(e){ /* sin conexión: usa la copia cargada */ }
+  const salt = b64ToBytes(E.salt);
+  const iv = b64ToBytes(E.iv);
+  const data = b64ToBytes(E.data);
 
   const baseKey = await crypto.subtle.importKey(
     'raw', enc.encode(password), {name:'PBKDF2'}, false, ['deriveKey']
   );
   const key = await crypto.subtle.deriveKey(
-    {name:'PBKDF2', salt, iterations: PACIENTES_ENC.iterations, hash:'SHA-256'},
+    {name:'PBKDF2', salt, iterations: E.iterations, hash:'SHA-256'},
     baseKey, {name:'AES-GCM', length:256}, false, ['decrypt']
   );
   const plainBuf = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, data);
