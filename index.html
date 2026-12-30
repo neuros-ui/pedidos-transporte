@@ -66,6 +66,7 @@
           <option value="sipssa">OSCEP / SIPSSA · Prescripción médica transporte 2027</option>
           <option value="osplad">OSPLAD · Formulario 16 Anexo de transporte 2027</option>
           <option value="ospic">OSPIC · Anexo 8.6 Planilla de solicitud de transporte</option>
+          <option value="sancor">SANCOR SALUD · Formulario solicitud de transporte 2027</option>
           <option value="osplyfc">OSPLYFC · Pedido médico de transporte</option>
           <option value="ossurrbac">OSSURRBAC · Modelo de pedido médico</option>
           <option value="ospjtap">OSPJTAP · Prescripción médica 2027</option>
@@ -117,7 +118,7 @@
       <div id="perEsc1" style="display:none"><label>Período de la escuela / CET / centro de día — desde</label><input id="desde2" placeholder="Ej.: Marzo 2026"></div>
       <div id="perEsc2" style="display:none"><label>Período de la escuela / CET / centro de día — hasta</label><input id="hasta2" placeholder="Ej.: Diciembre 2026"></div>
     </div>
-    <p class="hint">Si el destino es "Ambos", se genera una hoja para Rehabilitación y otra para la Escuela, porque cada obra social pide un formulario por prestación. Cada hoja puede llevar su propio período: si los dos son iguales, dejá vacíos los campos de la escuela.</p>
+    <p class="hint">Si el destino es "Ambos", se genera una hoja para Rehabilitación y otra para la Escuela, porque cada obra social pide un formulario por prestación (SANCOR es la excepción: van las dos en la misma hoja). Cada hoja puede llevar su propio período: si los dos son iguales, dejá vacíos los campos de la escuela.</p>
   </div>
 
   <div class="card" id="cardLab" style="display:none">
@@ -173,7 +174,7 @@ const PLANTILLA_POR_OS = {
   // Formularios propios con campos posicionados
   "OSPE":"ospe","OSGUIN (SERVIRED)":"osguin","OSGUIN":"osguin","OSPAV":"ospav","OSPICAL":"ospical","MEDIFE":"medife","PREVENCION SALUD":"prevencion","OSSOELSAC":"ossoelsac","OSSSB":"osssb","OSBLYCA (SERVIRED)":"osblyca","OSBLYCA":"osblyca","OMINT":"omint",
   "OSPECOR":"ospecor","OSCEP (SIPSSA)":"sipssa","SIPSSA":"sipssa","OSCEP":"sipssa",
-  "CAJA DE SANTA CRUZ":"caja","CAJA DE SANTA CRUZ (GEA 310)":"caja","OSPLAD":"osplad","OSPIC":"ospic","OSPLYFC":"osplyfc","OSSURRBAC":"ossurrbac","OSPJTAP":"ospjtap"
+  "CAJA DE SANTA CRUZ":"caja","CAJA DE SANTA CRUZ (GEA 310)":"caja","OSPLAD":"osplad","OSPIC":"ospic","SANCOR":"sancor","SANCOR SALUD":"sancor","OSPLYFC":"osplyfc","OSSURRBAC":"ossurrbac","OSPJTAP":"ospjtap"
 };
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
@@ -430,6 +431,27 @@ const PLANTILLAS = {
     {v:"defic",x:68,top:559,w:432,tops:[559,578],ws:[432,432],s:9},
     {v:"just",x:68,top:622,w:432,tops:[622,641,660,679,698],ws:[432,432,432,432,432],s:9}
   ]},
+  // SANCOR SALUD · OBS-FR05025-R08. Tiene 4 prestaciones: con destino "Ambos" va todo en una sola hoja.
+  // La franquicia vehicular (CUD) y la justificación de dependencia quedan vacías y editables.
+  sancor: { archivo:"plantilla_sancor.pdf", unaHoja:true, dy:1, campos:[
+    {v:"fd",x:466,top:62.2,w:20,s:9},{v:"fmm",x:494,top:62.2,w:20,s:9},{v:"fy2",x:524,top:62.2,w:20,s:9},
+    {v:"paciente",x:111,top:117.4,w:364,s:10},
+    {v:"af",x:95,top:134.4,w:203,s:10},
+    {v:"tipoDoc",x:107,top:151.5,w:75,s:10},{v:"dni",x:201,top:151.5,w:100,s:10},{v:"edad",x:334,top:151.5,w:57,s:10},
+    {v:"franqSi",x:409.8,top:175.1,w:12,s:10,dy:-1},{v:"franqNo",x:464.2,top:175.1,w:12,s:10,dy:-1},
+    {v:"dx",x:13,top:229.2,w:570,tops:[229.2,248.1,266.9],ws:[570,570,570],s:9},
+    {v:"just",x:13,top:335.9,w:570,tops:[335.9,354.8,373.6],ws:[570,570,570],s:9},
+    {v:"s1Prest",x:67,top:434.0,w:507,s:9},{v:"s1Ret",x:67.9,top:461,w:12,s:10,dy:0},{v:"s1No",x:110.3,top:461,w:12,s:10,dy:0},
+    {v:"s1Desde",x:183,top:459,w:109,s:9},{v:"s1Hasta",x:346,top:459,w:100,s:9},{v:"s1Anio",x:509,top:459,w:64,s:9},
+    {v:"s2Prest",x:67,top:481.1,w:507,s:9},{v:"s2Ret",x:68.8,top:508.2,w:12,s:10,dy:0},{v:"s2No",x:110.3,top:508.2,w:12,s:10,dy:0},
+    {v:"s2Desde",x:183,top:506.8,w:109,s:9},{v:"s2Hasta",x:346,top:506.8,w:100,s:9},{v:"s2Anio",x:509,top:506.8,w:64,s:9},
+    {v:"s3Prest",x:67,top:529.5,w:507,s:9},{v:"s3Ret",x:68.9,top:553.9,w:12,s:10,dy:0},{v:"s3No",x:110.3,top:553.9,w:12,s:10,dy:0},
+    {v:"s3Desde",x:183,top:554.5,w:109,s:9},{v:"s3Hasta",x:346,top:554.5,w:100,s:9},{v:"s3Anio",x:509,top:554.5,w:64,s:9},
+    {v:"s4Prest",x:67,top:577.6,w:507,s:9},{v:"s4Ret",x:68.9,top:601.9,w:12,s:10,dy:0},{v:"s4No",x:110.3,top:601.9,w:12,s:10,dy:0},
+    {v:"s4Desde",x:185,top:602.4,w:109,s:9},{v:"s4Hasta",x:348,top:602.4,w:100,s:9},{v:"s4Anio",x:511,top:602.4,w:64,s:9},
+    {v:"depSi",x:133.1,top:638.2,w:12,s:10,dy:0},{v:"depNo",x:169.7,top:638.2,w:12,s:10,dy:0},
+    {v:"justDep",x:208,top:676.5,w:374,tops:[676.5,694.5,713.4,732.2],xs:[208,13,13,13],ws:[374,570,570,570],s:9}
+  ]},
   // Pedido médico de transporte · Planillas Discapacidad 2027
   osplyfc: { archivo:"plantilla_osplyfc.pdf", H:842.88, dy:1, campos:[
     {v:"paciente",x:196,top:123,w:353,s:9},
@@ -638,6 +660,19 @@ function hermanosPartes(){
   o.hermNom = [1,2,3,4].map(i=>[o["h"+i],o["hE"+i]].filter(Boolean).join(", ")).filter(Boolean).join(" / ");
   return o;
 }
+// Formularios con varias prestaciones en la misma hoja (SANCOR): un renglón por destino
+function serviciosPartes(){
+  const o = {};
+  destinos().forEach((d, i) => {
+    const k = "s" + (i+1), pg = periodo(d);
+    const dom = [[d.calle, d.num].filter(Boolean).join(" "), d.barrio, d.loc].filter(Boolean).join(", ");
+    o[k+"Prest"] = [d.nombre, dom].filter(Boolean).join(" - ");
+    o[k+"Ret"] = "X";                                  // ida y vuelta, igual que en los demás pedidos
+    o[k+"Desde"] = sinAnio(pg.desde); o[k+"Hasta"] = sinAnio(pg.hasta);
+    o[k+"Anio"] = pg.desde || pg.hasta ? anioDe(pg.hasta || pg.desde) : "";
+  });
+  return o;
+}
 function valores(dst){
   const f = fechaPartes();
   const con = document.querySelector('input[name=dep]:checked').value === "con";
@@ -695,7 +730,7 @@ function valores(dst){
       + `${dom(dst) ? ", " + dom(dst) : ""}, ida y vuelta, de lunes a viernes. ${con ? "Con dependencia." : "Sin dependencia."}`,
     indicacion:`Transporte especial desde su domicilio (${casa}) hasta ${dst.nombre}${dom(dst) ? ", " + dom(dst) : ""}, ida y vuelta, de lunes a viernes. ${con ? "Con dependencia." : "Sin dependencia."}`
       + ($("just").value.trim() ? ` Justificación: ${$("just").value.trim()}` : ""),
-    ...hermanosPartes()
+    ...hermanosPartes(), ...serviciosPartes()
   };
 }
 
@@ -802,7 +837,8 @@ $("gen").addEventListener("click", async () => {
     const armar = tpl === "gea" ? paginaGEA
                 : PLANTILLAS[tpl] ? (o,b,f,d,fb) => paginaTabla(o,b,f,d,fb,tpl) : paginaNota;
     n = 0;
-    for (const dst of destinos()) await armar(out, base, font, dst, fontB);
+    const hojas = PLANTILLAS[tpl] && PLANTILLAS[tpl].unaHoja ? destinos().slice(0,1) : destinos();
+    for (const dst of hojas) await armar(out, base, font, dst, fontB);
     out.getForm().updateFieldAppearances(font);
     const pdf = await out.save();
     const limpio = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"").toUpperCase();
